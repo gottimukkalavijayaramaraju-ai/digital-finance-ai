@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Finance AI</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>🧠 Digital Finance AI</h1>
+    <p class="subtitle">Chat with your finances</p>
+  </header>
+
+  <main>
+    <div class="layout">
+      <!-- Chat panel -->
+      <section class="panel chat-panel">
+        <h2>Ask me anything</h2>
+        <div id="chat-window" class="chat-window">
+          <div class="chat-msg assistant">
+            Hi! Try: "spent 500 on groceries", "what's my balance?",
+            "how much did I spend on food?", "set food budget to 6000",
+            or "give me savings advice".
+          </div>
+        </div>
+        <form id="chat-form" class="chat-form">
+          <input type="text" id="chat-input" placeholder="Type a message..." autocomplete="off" required>
+          <button type="submit">Send</button>
+        </form>
+      </section>
+
+      <!-- Dashboard panel -->
+      <section class="dashboard">
+        <div class="cards" id="summary-cards">
+          <div class="card">
+            <span class="card-label">Balance</span>
+            <span class="card-value" id="summary-balance">—</span>
+          </div>
+          <div class="card">
+            <span class="card-label">Income (month)</span>
+            <span class="card-value income" id="summary-income">—</span>
+          </div>
+          <div class="card">
+            <span class="card-label">Expenses (month)</span>
+            <span class="card-value expense" id="summary-expenses">—</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Spending by Category</h2>
+          <div id="category-breakdown" class="category-breakdown"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Transactions</h2>
+          <table id="txn-table">
+            <thead>
+              <tr><th>Date</th><th>Description</th><th>Category</th><th>Amount</th><th></th></tr>
+            </thead>
+            <tbody id="txn-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
